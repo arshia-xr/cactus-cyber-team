@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#09090b" />
+  <meta name="description" content=" سایت رسمی تیم کاکتوس شروع فعالیت 1405 ایده برای ساخت تیم 1404." />
+  <title>تیم سایبری کاکتوس | CACTUS CYBER</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --panel: #111114;
+      --panel-2: #17171c;
+      --red: #f0444f;
+      --red-dark: #a81725;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --line: rgba(255,255,255,.1);
+      --glow: 0 0 42px rgba(240,68,79,.16);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 15% 5%, rgba(168,23,37,.18), transparent 35%),
+        radial-gradient(ellipse at 90% 45%, rgba(240,68,79,.08), transparent 32%),
+        var(--bg);
+      font-family: Tahoma, Arial, sans-serif;
+      line-height: 1.9;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(9,9,11,.82); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 900; letter-spacing: .2px; }
+    .brand-mark {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      border: 1px solid rgba(240,68,79,.6); border-radius: 13px;
+      color: var(--red); background: rgba(240,68,79,.09); font-size: 23px;
+      box-shadow: var(--glow);
+    }
+    .brand small { display: block; direction: ltr; color: var(--muted); font-size: 9px; letter-spacing: 2px; font-weight: 700; }
+    .nav-links { display: flex; align-items: center; gap: 26px; color: #d4d4d8; font-size: 13px; }
+    .nav-links a:hover { color: var(--red); }
+    .nav-cta, .primary-btn {
+      border: 0; border-radius: 10px; padding: 11px 18px; color: white;
+      font-weight: 800; background: linear-gradient(135deg, var(--red), var(--red-dark));
+      box-shadow: 0 8px 24px rgba(168,23,37,.22); transition: transform .2s, filter .2s;
+    }
+    .nav-cta:hover, .primary-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .hero { min-height: 660px; display: grid; align-items: center; padding: 76px 0 90px; position: relative; overflow: hidden; }
+    .hero::after {
+      content: ""; position: absolute; left: -130px; top: 80px; width: 430px; height: 430px;
+      border: 1px solid rgba(240,68,79,.15); border-radius: 50%;
+      box-shadow: 0 0 0 35px rgba(240,68,79,.025), 0 0 0 75px rgba(240,68,79,.02);
+      pointer-events: none;
+    }
+    .hero-content { max-width: 760px; position: relative; z-index: 1; }
+    .eyebrow { color: var(--red); font-size: 12px; font-weight: 900; letter-spacing: 2px; }
+    h1 { margin: 15px 0 18px; font-size: clamp(39px, 7vw, 76px); line-height: 1.25; font-weight: 900; }
+    h1 span { color: var(--red); text-shadow: 0 0 34px rgba(240,68,79,.22); }
+    .hero p { color: #c4c4cc; max-width: 650px; font-size: 16px; margin: 0 0 30px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .secondary-btn { border: 1px solid rgba(255,255,255,.18); color: #eee; border-radius: 10px; padding: 10px 18px; font-weight: 700; background: rgba(255,255,255,.03); }
+    .secondary-btn:hover { border-color: var(--red); color: white; }
+    .hero-note { color: var(--muted); font-size: 11px; margin-top: 28px; }
+    .section { padding: 82px 0; border-top: 1px solid rgba(255,255,255,.055); }
+    .section-head { max-width: 700px; margin-bottom: 34px; }
+    .section-kicker { color: var(--red); font-size: 11px; font-weight: 900; letter-spacing: 2px; }
+    h2 { font-size: clamp(27px, 4vw, 40px); line-height: 1.4; margin: 8px 0 12px; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 22px; }
+    .panel { border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.015)); padding: 27px; }
+    .panel p { color: #c4c4cc; margin: 10px 0 0; }
+    .quote { border-right: 3px solid var(--red); padding-right: 17px; margin-top: 25px; color: #fff; font-weight: 800; font-size: 18px; }
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .stat { padding: 20px; border-radius: 14px; background: rgba(240,68,79,.07); border: 1px solid rgba(240,68,79,.18); }
+    .stat strong { color: var(--red); display: block; font-size: 25px; }
+    .stat span { color: #b8b8c0; font-size: 12px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { min-height: 220px; padding: 24px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel); transition: transform .2s, border-color .2s; }
+    .card:hover { transform: translateY(-5px); border-color: rgba(240,68,79,.55); }
+    .card-icon { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 12px; color: var(--red); background: rgba(240,68,79,.11); font-size: 20px; margin-bottom: 15px; }
+    .card h3 { margin: 0 0 7px; font-size: 17px; }
+    .card p { color: var(--muted); font-size: 13px; margin: 0; }
+    .founder { display: grid; grid-template-columns: .75fr 1.25fr; align-items: stretch; gap: 22px; }
+    .founder-art { min-height: 280px; display: grid; place-items: center; text-align: center; border-radius: 18px; border: 1px solid rgba(240,68,79,.2); background: radial-gradient(circle, rgba(240,68,79,.15), rgba(17,17,20,.9) 65%); }
+    .cactus { font-size: 86px; filter: drop-shadow(0 0 25px rgba(240,68,79,.25)); }
+    .founder-art small { display: block; direction: ltr; letter-spacing: 3px; color: var(--muted); font-size: 10px; }
+    .founder-copy { padding: 30px; border: 1px solid var(--line); background: var(--panel); border-radius: 18px; }
+    .founder-copy h3 { font-size: 28px; margin: 4px 0 10px; }
+    .founder-copy p { color: #c4c4cc; margin: 0; }
+    .big-quote { color: var(--red); font-size: 22px; font-weight: 900; margin-top: 22px; }
+    .notice { border: 1px solid rgba(240,68,79,.25); background: rgba(240,68,79,.055); padding: 18px 20px; border-radius: 14px; color: #c9c9d0; font-size: 13px; }
+    .contact { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    footer { padding: 27px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+    .footer-inner { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+
+    @media (max-width: 800px) {
+      .nav-links { display: none; }
+      .hero { min-height: 590px; }
+      .about-grid, .founder { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      .container { width: min(100% - 28px, 1120px); }
+      .nav { min-height: 68px; }
+      .brand { font-size: 13px; }
+      .nav-cta { padding: 9px 12px; font-size: 11px; }
+      .hero { padding: 58px 0 70px; }
+      .hero p { font-size: 14px; }
+      .section { padding: 62px 0; }
+      .cards { grid-template-columns: 1fr; }
+      .panel, .founder-copy { padding: 21px; }
+      .gate-box { padding: 20px; }
+      .gate-actions { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="صفحه اصلی تیم کاکتوس">
+        <span class="brand-mark">🌵</span>
+        <span>تیم سایبری کاکتوس<small>CACTUS CYBER TEAM</small></span>
+      </a>
+      <nav class="nav-links" aria-label="منوی اصلی">
+        <a href="#about">درباره تیم</a>
+        <a href="#methods">حوزه فعالیت</a>
+        <a href="#founder">بنیان‌گذار</a>
+      </nav>
+      <a class="nav-cta" href="#about">مشاهده معرفی</a>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">CACTUS CYBER TEAM </div>
+          <h1>تیم سایبری<br /><span>کاکتوس</span></h1>
+          <p> تیم سایبری کاکتوس یک مجموعه مستقل و تک‌نفره است که به یادگیری، پژوهش و ارتقای آگاهی در حوزه امنیت دیجیتال علاقه دارد.</p>
+          <div class="hero-actions">
+            <a class="primary-btn" href="#about">درباره تیم ما</a>
+            <a class="secondary-btn" href="#methods">آشنایی با حوزه فعالیت</a>
+          </div>
+          <div class="hero-note">یک مجموعه سایبری تک نفره</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">WHO WE ARE</div>
+          <h2>درباره تیم سایبری کاکتوس</h2>
+          <p>هدف ما رشد در حوزه امنیت سایبری، کسب تجربه و شناخته‌شدن از طریق آموزش، پژوهش و فعالیت‌های مسئولانه است.  </p>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <h3>نگاه و مأموریت ما</h3>
+            <p>ما به اهمیت امنیت اطلاعات و حفاظت از زیرساخت‌های دیجیتال باور داریم. بررسی امنیت سامانه‌ها فقط در محیط آزمایشگاهی یا با اجازه روشن و کتبی مالک سامانه انجام می‌شود. هدف ما شناسایی مسئولانه ریسک‌ها، گزارش‌دهی شفاف و کمک به رفع آسیب‌پذیری‌هاست.</p>
+            <div class="quote">علاقه‌مند به یادگیری و پژوهش در حوزه امنیت سایبری</div>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>۰۱</strong><span>بنیان‌گذار و عضو فعلی</span></div>
+            <div class="stat"><strong>امنیت</strong><span>تأکید بر فعالیت مسئولانه</span></div>
+            <div class="stat"><strong>CYBER</strong><span>حوزه تخصصی و پژوهشی</span></div>
+            <div class="stat"><strong>CACTUS</strong><span>هویت مستقل مجموعه</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="methods">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">OUR FOCUS</div>
+          <h2>حوزه‌های فعالیت</h2>
+          <p>آشنایی با حوزه‌های آموزشی و پژوهشی ما.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon">⌁</div>
+            <h3>آگاهی‌رسانی درباره فیشینگ</h3>
+            <p>آموزش شناسایی پیام‌ها و صفحه‌های جعلی و شبیه‌سازی آموزشی فقط با مجوز، بدون دریافت رمز عبور یا اطلاعات واقعی کاربران.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">⌘</div>
+            <h3>ارزیابی امنیت سامانه‌ها</h3>
+            <p>بررسی پیکربندی‌ها و شناسایی ریسک‌ها در محیط آزمایشگاهی یا با مجوز کتبی مالک سامانه.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">◈</div>
+            <h3>گزارش‌دهی و بهبود امنیت</h3>
+            <p>ارائه گزارش روشن از یافته‌ها و پیشنهادهای اصلاحی برای کاهش ریسک‌های امنیتی.</p>
+          </article>
+        </div>
+        <div class="notice" style="margin-top:18px">تمام فعالیت‌های فنی باید قانونی، مسئولانه و در محدوده مجوز صاحب سامانه باشند. این مجموعه خدمات حمله، بدافزار یا دسترسی غیرمجاز ارائه نمی‌کند. </div>
+      </div>
+    </section>
+
+    <section class="section" id="founder">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">THE FOUNDER</div>
+          <h2>یک نفر؛ با ذهنیت یک تیم</h2>
+        </div>
+        <div class="founder">
+          <div class="founder-art"><div><div class="cactus">🌵</div><small>CACTUS CYBER</small></div></div>
+          <div class="founder-copy">
+            <div class="section-kicker">FOUNDER & SOLE MEMBER</div>
+            <h3>پروفسور عرشیا</h3>
+            <p>من به‌صورت مستقل فعالیت می‌کنم. ایده تشکیل تیم در سال ۱۴۰۴ شکل گرفت و در ادامه تصمیم گرفتم مسیر یادگیری و پژوهش را به‌صورت تک‌نفره پیش ببرم. تمرکز من بر شناخت اصول امنیت، حفاظت از زیرساخت‌های دیجیتال و ارزیابی مجاز سامانه‌هاست.   </p>
+            <div class="big-quote">«یک نفر، اما به اندازه یک تیم باتجربه.»</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact">
+        <div>
+          <div class="section-kicker">CACTUS CYBER TEAM</div>
+          <h2 style="margin-bottom:4px">برای پیشنهاد همکاری آموزشی یا ارتباط با تیم کاکتوس، از طریق شناسه رسمی @arshia_professor در پیام‌رسان بله پیام بدهید.</h2>
+          <p style="color:var(--muted);margin:0">ممنون ک خوندی دیگه چیزی نداریم خدا ب همرات</p>
+        </div>
+        <a href="#home" class="primary-btn">بازگشت به بالا ↑</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> تیم سایبری کاکتوس</span>
+      <span>CACTUS CYBER TEAM · مستقل تا ابد میمانیم و محتاج کسی نمیشویم</span>
+    </div>
+  </footer>
+
+</body>
+</html>
